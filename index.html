@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Presensiku</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f1f5fb;color:#0f2a43;font:18px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color-scheme:light}
+main{max-width:720px;margin:auto;padding:12px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.kartu{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px #1e3a8a1a}
+h1{margin:0;font-size:1.5rem;line-height:1.2}h2{margin:0 0 12px;font-size:1.2rem}
+header{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+header small{color:#1d4ed8;display:block;font-size:.85rem}
+.user{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#siapa{font-weight:600}
+input,select,textarea,button{font:inherit;font-size:1rem;padding:12px 14px;min-height:50px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:inherit;max-width:100%}
+.kartu input,.kartu select,.kartu textarea{width:100%;display:block;margin:0 0 10px}
+#bulan{width:auto;margin:0}
+button{background:#1d4ed8;color:#fff;border:0;font-weight:600;cursor:pointer}
+button.abu{background:#475569}button.tab{background:#dbe7fb;color:#1e3a8a}button.tab.aktif{background:#1d4ed8;color:#fff}
+button:disabled{opacity:.4;cursor:default}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.form{display:grid;gap:10px}.form>*{margin:0!important}.form button,.form select,.form textarea{width:100%}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#masuk{max-width:420px;margin:8vh auto 0}#masuk button,#bSandi{width:100%}
+.notif{padding:12px 14px;border-radius:12px;margin-bottom:12px}.ok{background:#dcfce7;color:#166534}.err{background:#fee2e2;color:#991b1b}
+video,#pratinjau{width:100%;max-height:60vh;border-radius:12px;background:#000;object-fit:contain;display:block}
+.judul{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:8px}.judul h2{margin:0}
+table{width:100%;border-collapse:collapse}td,th{padding:10px 6px;text-align:left;border-bottom:1px solid #e2e8f0}
+td button{min-height:40px;padding:6px 16px}
+#navR{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:12px}
+dialog{border:0;border-radius:16px;width:92vw;max-width:380px;padding:16px}dialog img{width:100%;margin-bottom:10px}
+[hidden]{display:none!important}
+@media(max-width:640px){
+  main{padding:10px}
+  thead{display:none}
+  table,tbody,tr{display:block;width:100%}
+  tr{border:1px solid #d6e0f0;border-radius:12px;padding:6px 12px;margin-bottom:10px}
+  td{display:flex;justify-content:space-between;gap:12px;border:0;padding:5px 0;text-align:right}
+  td::before{content:attr(data-l);font-weight:600;color:#475569;text-align:left}
+  td:empty{display:none}
+  .dua{grid-template-columns:1fr}
+}
+/* tema baru */
+body{background:#eef4f3;color:#12324a;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+input,select,textarea{border:1px solid #b9ccca;border-radius:10px}
+:focus-visible{outline:3px solid #f2a93b;outline-offset:2px}
+button{background:#0f766e;border-radius:10px;font-weight:600;transition:filter .15s,transform .1s}
+button:hover:not(:disabled){filter:brightness(1.12)}button:active:not(:disabled){transform:scale(.97)}
+.kartu{border:1px solid #d5e4e2;box-shadow:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#masuk{border-top:8px solid #0f766e;padding:24px}#masuk input{margin:12px 0 0}#masuk button{margin-top:8px}
+.lihat{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:.9rem}.kartu .lihat input{width:auto;min-height:0;margin:0}
+header{background:#12324a;color:#fff;margin:-16px;padding:16px;border-radius:15px}
+header small{color:#ffd38a;font-size:1.05rem;font-variant-numeric:tabular-nums}
+button.tab{background:#d9ebe8;color:#12514c}button.tab.aktif{background:#0f766e;color:#fff}
+#bKirim:not(:disabled),#bFoto:not(:disabled),#bAktif:not(:disabled){background:#0f766e}
+.notif:not(#status){position:sticky;top:8px;z-index:9;box-shadow:0 6px 18px #12324a33}
+button.sibuk::after{content:'';display:inline-block;width:1em;height:1em;margin-left:8px;vertical-align:-2px;border:2px solid;border-right-color:transparent;border-radius:50%;animation:putar .7s linear infinite}
+@keyframes putar{to{transform:rotate(360deg)}}
+.sandi{position:relative;margin:12px 0 0}.sandi input{width:100%;margin:0!important;padding-right:56px}
+.sandi button{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:48px!important;min-height:44px;margin:0!important;padding:0;display:grid;place-items:center;background:none!important;color:#566b73}
+.sandi button:active:not(:disabled){transform:translateY(-50%)}.sandi .buka .coret{display:none}
+*,::placeholder{font-family:'Plus Jakarta Sans',Arial,sans-serif!important}
+#bSandi{margin-top:20px}
+</style>
+</head>
+<body>
+<main>
+<div id="notif" class="notif" role="alert" hidden></div>
+<div id="masuk" class="kartu"><h1>Presensiku</h1>
+  <input id="user" placeholder="Username" autocomplete="username" autocapitalize="none" spellcheck="false">
+  <input id="pin" type="password" placeholder="Kata sandi" autocomplete="current-password">
+  <button id="bMasuk">Masuk</button></div>
+
+<div id="app" hidden>
+<div class="kartu"><header>
+  <div><h1>Presensiku</h1><small id="jam"></small></div>
+  <div class="user"><span id="siapa"></span> <button id="bKeluar" class="abu">Keluar</button></div></header></div>
+<p class="tabs"><button class="tab aktif" data-t="tAbsen">Absen &amp; Riwayat</button> <button class="tab" data-t="tIzin">Izin &amp; Cuti</button> <button class="tab" data-t="tSandi">Pengaturan Kata Sandi</button></p>
+
+<div id="tAbsen">
+  <div class="kartu"><h2>Status Hari Ini</h2><div id="status" class="notif"></div><div id="sudah"></div></div>
+  <div class="kartu form"><h2>Form Presensi Masuk Setelah Istirahat</h2>
+    <button id="bAktif">1. Aktifkan GPS &amp; Kamera</button>
+    <div><small id="gps">GPS: belum aktif</small></div>
+    <label id="kStatus" hidden>Pilih status<select id="jenis"><option>WFH</option><option>WFA</option><option>Dinas Luar</option></select></label>
+    <textarea id="catatan" placeholder="Catatan (wajib untuk WFA dan Dinas Luar)" maxlength="300" hidden></textarea>
+    <video id="video" autoplay playsinline muted hidden></video><img id="pratinjau" alt="Foto presensi" hidden>
+    <div class="dua"><select id="arah"><option value="user">Kamera Depan</option><option value="environment">Kamera Belakang</option></select>
+    <button id="bGanti" class="abu" disabled>Ganti Kamera</button></div>
+    <button id="bFoto" class="abu" disabled>2. Ambil Foto</button>
+    <button id="bKirim" class="abu" disabled>3. Kirim Presensi</button></div>
+  <div class="kartu"><div class="judul"><h2>Riwayat Bulanan</h2><input id="bulan" type="month"></div>
+    <div class="tabel"><table><thead><tr><th>Tanggal</th><th>Waktu Server</th><th>Status</th><th>Catatan</th><th>Foto</th></tr></thead><tbody id="daftar"></tbody></table></div>
+    <div id="navR" hidden><button id="bSbl" class="abu">Sebelumnya</button> <span id="infoR"></span> <button id="bBrk" class="abu">Berikutnya</button></div></div>
+</div>
+
+<div id="tIzin" class="kartu form" hidden><h2>Pengajuan Izin &amp; Cuti</h2>
+  <select id="iJenis"><option>Izin</option><option>Cuti</option></select>
+  <label><span id="lDari">Tanggal</span><input id="iDari" type="date"></label>
+  <label id="kSampai" hidden><span id="lSampai">Sampai tanggal</span><input id="iSampai" type="date"></label>
+  <div id="kJam" class="dua"><label>Dari jam<input id="iMulai" type="time"></label><label>Sampai jam<input id="iSelesai" type="time"></label></div>
+  <textarea id="iAlasan" maxlength="250" placeholder="Alasan"></textarea>
+  <button id="bAjukan">Kirim Pengajuan</button></div>
+
+<div id="tSandi" class="kartu" hidden><h2>Pengaturan Kata Sandi</h2>
+  <input id="lama" type="password" placeholder="Kata sandi saat ini" autocomplete="current-password">
+  <input id="baru" type="password" placeholder="Kata sandi baru" inputmode="numeric" autocomplete="new-password">
+  <input id="ulang" type="password" placeholder="Ulangi kata sandi baru" inputmode="numeric" autocomplete="new-password">
+  <button id="bSandi">Simpan Kata Sandi</button></div>
+</div>
+<dialog id="dFoto"><img id="foto" alt="Foto absen"><button id="fTutup" class="abu">Tutup</button></dialog>
+</main>
+<script>
+
+const API = 'https://script.google.com/macros/s/AKfycby4lqs-tevAfXvOnFzAqGH7Bzp-Ml8KEzP0uszgPRzGhSngMwQ_kseIWLrixp0kTzmO/exec';
+
+const $ = id => document.getElementById(id);
+let token = sessionStorage.getItem('token'), nama = sessionStorage.getItem('nama') || '', role = sessionStorage.getItem('role') || '';
+let terkunci = true, selisih = 0, stream, lokasi, foto, alamatKu = '';
+
+function notif(t, jenis){ $('notif').textContent = t; $('notif').className = 'notif ' + (jenis || 'ok'); $('notif').hidden = !t; }
+async function api(aksi, data = {}){
+  const r = await fetch(API, {method:'POST', headers:{'Content-Type':'text/plain'}, body: JSON.stringify({aksi, token, ...data})});
+  const j = await r.json();
+  if (j.kode === 'SESI') keluar();
+  if (!j.ok) throw new Error(j.pesan);
+  return j.data;
+}
+function tombol(id, fn, ok){
+  $(id).onclick = async () => {
+    const lama = $(id).disabled; $(id).disabled = true; $(id).classList.add('sibuk'); notif('Memproses...');
+    try { notif(''); const h = await fn(); if (ok) notif(ok, 'ok'); return h; }
+    catch(e){ notif(e.message === 'Failed to fetch' ? 'Koneksi gagal. Coba lagi.' : e.message, 'err'); }
+    finally { $(id).classList.remove('sibuk'); $(id).disabled = id === 'bKirim' ? !foto : (id === 'bAktif' ? terkunci : false); }
+  };
+}
+function matikanKamera(){ stream?.getTracks().forEach(t => t.stop()); stream = null; }
+function keluar(){ matikanKamera(); sessionStorage.clear(); token = null; $('app').hidden = true; $('masuk').hidden = false; }
+
+const tglID = t => { const [y, b, h] = t.slice(0, 10).split('-'); return +h + ' ' + ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][b - 1] + ' ' + y; };
+const wib = ms => new Date(ms).toLocaleString('sv-SE', {timeZone:'Asia/Jakarta'});
+setInterval(() => $('jam').textContent = 'Server WIB: ' + tglID(wib(Date.now() + selisih)) + wib(Date.now() + selisih).slice(10), 1000);
+
+async function muat(){
+  $('bulan').value ||= wib(Date.now()).slice(0, 7);
+  const [s] = await Promise.all([api('status'), riwayat()]); // berbarengan
+  selisih = new Date(s.waktuServer.replace(' ', 'T') + '+07:00') - Date.now();
+  $('masuk').hidden = true; $('app').hidden = false; $('siapa').textContent = nama + ' (' + role + ')';
+  terkunci = !s.boleh || !!s.absen;
+  $('status').className = 'notif ' + (s.boleh ? 'ok' : 'err');
+  $('status').textContent = s.boleh ? 'Terbuka hingga ' + s.tutup + ' WIB.' : 'Terkunci: ' + s.alasan;
+  $('sudah').textContent = s.absen ? 'Sudah absen: ' + s.absen.status + ' (' + tglID(s.absen.tanggal) + ' ' + s.absen.jam + ')' : 'Belum absen hari ini.';
+  $('bAktif').disabled = terkunci;
+  const off = [...$('iJenis').options].find(o => o.value === 'Off');
+  if (s.satpam && !off) $('iJenis').add(new Option('Off'));
+  if (!s.satpam && off) { off.remove(); $('iJenis').onchange(); }
+  if (terkunci) { matikanKamera(); foto = null; $('bFoto').disabled = $('bKirim').disabled = $('bGanti').disabled = true; $('pratinjau').hidden = true; }
+}
+const LBL = ['Tanggal','Waktu Server','Status','Catatan'];
+let dataR = [], halR = 0;
+async function riwayat(){ dataR = (await api('riwayat', {bulan: $('bulan').value})).sort((a, b) => b.tanggal.localeCompare(a.tanggal)); halR = 0; gambarR(); }
+function gambarR(){
+  const maks = Math.max(Math.ceil(dataR.length / 10), 1), tampil = dataR.slice(halR * 10, halR * 10 + 10);
+  $('daftar').replaceChildren(...(tampil.length ? tampil : [null]).map(r => {
+    const tr = document.createElement('tr');
+    if (!r) { const c = tr.insertCell(); c.colSpan = 5; c.textContent = 'Belum ada data.'; return tr; }
+    [tglID(r.tanggal), ['Izin','Cuti','Off'].includes(r.status) ? '-' : tglID(r.tanggal) + ' ' + r.jam, r.status, r.catatan || ''].forEach((v, k) => { const c = tr.insertCell(); c.textContent = v; c.dataset.l = LBL[k]; });
+    const f = tr.insertCell(); f.dataset.l = 'Foto';
+    if (r.adaFoto) { const b = document.createElement('button'); b.className = 'abu'; b.textContent = 'Lihat';
+      b.onclick = async () => { try { $('foto').src = await api('fotoSaya', {tanggal: r.tanggal}); $('dFoto').showModal(); } catch(e){ notif(e.message, 'err'); } }; f.append(b); }
+    return tr;
+  }));
+  $('navR').hidden = dataR.length <= 10; $('infoR').textContent = ' Halaman ' + (halR + 1) + ' dari ' + maks + ' ';
+  $('bSbl').disabled = halR === 0; $('bBrk').disabled = halR >= maks - 1;
+}
+$('bSbl').onclick = () => { halR--; gambarR(); };
+$('bBrk').onclick = () => { halR++; gambarR(); };
+async function kamera(){
+  matikanKamera();
+  try { 
+    stream = await navigator.mediaDevices.getUserMedia({video:{facingMode: $('arah').value}, audio:false});
+    $('video').srcObject = stream; $('video').style.transform = $('arah').value === 'user' ? 'scaleX(-1)' : ''; $('video').hidden = false; $('pratinjau').hidden = true;
+  } catch(e){ throw new Error('Kamera ditolak atau error. Hubungi admin.'); }
+}
+const ambilLokasi = () => new Promise((ok, gagal) => navigator.geolocation.getCurrentPosition(p => ok(p.coords),
+  () => gagal(new Error('Lokasi ditolak atau error. Hubungi admin.')), {enableHighAccuracy:true, timeout:20000, maximumAge:0}));
+
+tombol('bMasuk', async () => {
+  const d = await api('login', {username: $('user').value.trim(), pin: $('pin').value});
+  token = d.token; nama = d.nama; role = d.role; $('pin').value = '';
+  sessionStorage.setItem('token', token); sessionStorage.setItem('nama', nama); sessionStorage.setItem('role', role);
+  if (role === 'admin') location.href = 'admin.html'; else await muat();
+});
+
+function aturWfo(dalam) {
+  const s = $('jenis'), ada = [...s.options].find(o => o.value === 'WFO');
+  if (dalam && !ada) { s.add(new Option('WFO'), 0); s.value = 'WFO'; }
+  if (!dalam && ada) ada.remove();
+  s.onchange?.();
+}
+tombol('bAktif', async () => {
+  const [l] = await Promise.all([ambilLokasi(), kamera()]); // GPS dan kamera berbarengan
+  lokasi = l; $('gps').textContent = 'GPS: aktif (akurasi ' + Math.round(lokasi.accuracy) + ' m)';
+  const info = await api('alamat', {lat: l.latitude, lng: l.longitude});
+  alamatKu = info.alamat || 'Alamat tidak tersedia';
+  aturWfo(info.dalam); $('kStatus').hidden = false;
+  $('gps').textContent += info.dalam ? ' - di area kantor' : ' - di luar radius kantor' + (info.jarak === null ? '' : ' (' + info.jarak + ' m)');
+  $('bFoto').disabled = $('bGanti').disabled = false;
+});
+tombol('bGanti', kamera);
+tombol('bFoto', async () => {
+  const v = $('video');
+  if (!stream || !v.videoWidth) throw new Error('Kamera belum siap.');
+  const c = document.createElement('canvas'); c.width = 480; c.height = Math.round(480 * v.videoHeight / v.videoWidth);
+  const g = c.getContext('2d'); g.save(); if ($('arah').value === 'user') { g.translate(c.width, 0); g.scale(-1, 1); }
+  g.drawImage(v, 0, 0, c.width, c.height); g.restore();
+  g.font = "15px 'Plus Jakarta Sans', Arial, sans-serif";
+  const baris = [nama, new Date(Date.now() + selisih).toLocaleString('id-ID', {timeZone: 'Asia/Jakarta', dateStyle: 'medium', timeStyle: 'medium'}) + ' WIB', ''];
+  alamatKu.split(' ').forEach(k => {
+    const coba = (baris.at(-1) + ' ' + k).trim();
+    if (g.measureText(coba).width > c.width - 20 && baris.at(-1)) baris.push(k); else baris[baris.length - 1] = coba;
+  });
+  const tinggi = baris.length * 20 + 12;
+  g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(0, c.height - tinggi, c.width, tinggi); g.fillStyle = '#fff';
+  baris.forEach((t, i) => g.fillText(t, 10, c.height - tinggi + 22 + i * 20, c.width - 20));
+  let mutu = 0.6; 
+  do { foto = c.toDataURL('image/jpeg', mutu); mutu -= 0.1; } while (foto.length > 68000 && mutu >= 0.3); $('pratinjau').src = foto; $('pratinjau').hidden = false; $('video').hidden = true;
+  matikanKamera(); $('bKirim').disabled = false;
+});
+tombol('bKirim', async () => {
+  if (!foto) throw new Error('Ambil foto dulu.');
+  const h = await api('absen', {status: $('jenis').value, catatan: $('catatan').value, lat: lokasi.latitude, lng: lokasi.longitude, akurasi: Math.round(lokasi.accuracy), foto});
+  foto = null; aturWfo(false); $('kStatus').hidden = true; $('catatan').hidden = true; $('pratinjau').hidden = true; $('gps').textContent = 'GPS: belum aktif'; $('catatan').value = '';
+  await muat(); notif('Presensi tersimpan pukul ' + h.jam, 'ok');
+});
+$('iJenis').onchange = () => {
+  const j = $('iJenis').value;
+  $('kSampai').hidden = j === 'Izin'; $('kJam').hidden = j !== 'Izin'; $('iAlasan').hidden = j === 'Off';
+  $('lDari').textContent = j === 'Cuti' ? 'Dari tanggal' : j === 'Off' ? 'Tanggal off pertama' : 'Tanggal';
+  $('lSampai').textContent = j === 'Off' ? 'Tanggal off kedua (boleh kosong)' : 'Sampai tanggal';
+};
+tombol('bAjukan', async () => {
+  const h = await api('ajukan', {jenis: $('iJenis').value, dari: $('iDari').value, sampai: $('iSampai').value,
+    mulai: $('iMulai').value, selesai: $('iSelesai').value, alasan: $('iAlasan').value});
+  const jenis = $('iJenis').value;
+  ['iDari','iSampai','iMulai','iSelesai','iAlasan'].forEach(i => $(i).value = '');
+  document.querySelectorAll('.tglTeks').forEach(x => x.textContent = '');
+  await muat(); notif(jenis + ' tersimpan untuk ' + h.isi + ' hari' + (h.lewati ? ' (' + h.lewati + ' hari dilewati)' : '') + '.', 'ok');
+});
+tombol('bSandi', async () => {
+  if ($('baru').value !== $('ulang').value) throw new Error('Kata sandi baru tidak sama.');
+  await api('gantiPin', {lama: $('lama').value, baru: $('baru').value});
+  ['lama','baru','ulang'].forEach(i => $(i).value = '');
+}, 'Pengaturan tersimpan.');
+tombol('bKeluar', async () => { await api('logout').catch(() => {}); keluar(); });
+$('jenis').onchange = () => $('catatan').hidden = !['WFA', 'Dinas Luar'].includes($('jenis').value);
+$('bulan').onchange = () => riwayat().catch(e => notif(e.message, 'err'));
+$('fTutup').onclick = () => $('dFoto').close();
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('aktif', x === b));
+  ['tAbsen', 'tIzin', 'tSandi'].forEach(t => $(t).hidden = t !== b.dataset.t); notif('');
+});
+
+document.querySelectorAll('input[type=password]').forEach(i => {
+  const bungkus = document.createElement('div'), b = document.createElement('button');
+  bungkus.className = 'sandi'; b.type = 'button'; b.setAttribute('aria-label', 'Tampilkan kata sandi');
+  b.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="coret" d="M4 4l16 16"/></svg>';
+  i.before(bungkus); bungkus.append(i, b);
+  b.onclick = () => {
+    i.type = i.type === 'password' ? 'text' : 'password';
+    b.classList.toggle('buka', i.type === 'text');
+    b.setAttribute('aria-label', i.type === 'text' ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+  };
+});
+
+['iDari', 'iSampai'].forEach(id => {
+  const k = document.createElement('small'); k.className = 'tglTeks'; $(id).after(k);
+  $(id).addEventListener('change', () => k.textContent = $(id).value ? tglID($(id).value) : '');
+});
+
+$('user').oninput = () => { if (/\s/.test($('user').value)) $('user').value = $('user').value.replace(/\s/g, ''); };
+['user', 'pin'].forEach(i => $(i).onkeydown = e => { if (e.key === 'Enter') $('bMasuk').click(); });
+if (token) muat().catch(e => notif(e.message, 'err'));
+</script>
+</body>
+</html>
